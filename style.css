@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090f1c;--panel:#131f33;--panel2:#1c2d49;--gold:#e8b84f;--white:#f7f4ec;--muted:#aab6c8;--blue:#2456a6;--green:#16845b;--red:#a93442}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1a2b49 0%,var(--bg) 58%);color:var(--white);font-family:"Noto Sans Arabic",system-ui,sans-serif}
+.app{max-width:480px;min-height:100vh;margin:auto;padding:env(safe-area-inset-top) 20px calc(22px + env(safe-area-inset-bottom))}
+.top{height:62px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);font-size:20px;font-weight:800;border-bottom:1px solid #ffffff12;position:relative}
+.mark{font-size:24px}.iconbtn{position:absolute;left:0;border:0;background:transparent;color:var(--gold);font-size:28px}
+.screen{display:none;padding-top:24px}.screen.active{display:block}
+.hero{text-align:center;padding:36px 8px 26px}.sheikh{width:116px;height:116px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-size:66px;color:var(--gold);background:linear-gradient(145deg,#263c60,#101a2d);border:2px solid var(--gold);box-shadow:0 0 35px #e8b84f35}
+.eyebrow,.muted,.footnote{color:var(--muted)}h1{font-size:36px;color:var(--gold);margin:8px 0}h2{color:var(--gold);font-size:26px;margin:10px 0}h3{font-size:18px}.hero p{margin:8px 0 24px;color:#d7deea}
+button{font:inherit;border:0;cursor:pointer}.primary,.secondary{width:100%;padding:15px 12px;border-radius:16px;margin:8px 0;font-weight:800;font-size:17px}
+.primary{background:linear-gradient(110deg,#f8d77b,#dba638);color:#161a22;box-shadow:0 7px 22px #e8b84f22}.secondary{background:var(--panel2);color:var(--white);border:1px solid #45618a}
+.footnote{text-align:center;font-size:12px;margin-top:25px}.player-list,.leaderboard{display:grid;gap:9px;margin:18px 0}
+.player,.rank{background:linear-gradient(110deg,var(--panel2),var(--panel));border:1px solid #344969;border-radius:14px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between}
+.player strong,.rank strong{font-size:16px}.player span,.rank span{color:var(--gold);font-weight:800}
+.del{background:#7c2937;color:white;border-radius:9px;padding:7px 12px;font-size:13px}
+.addrow{display:flex;gap:8px;margin:18px 0}.addrow input,.fullinput{min-width:0;width:100%;background:#0d1728;border:1px solid #45618a;border-radius:13px;color:white;padding:14px;font:inherit;outline:none}
+.addrow button{background:var(--blue);color:white;border-radius:12px;padding:0 18px;font-weight:700}.fullinput{margin:14px 0}
+.note{padding:14px;border-radius:13px;background:#17263d;color:#d5dfef;font-size:13px;line-height:1.8;margin:10px 0 20px;border-right:3px solid var(--gold)}
+.roundtop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}.roundtop strong{color:var(--gold);font-size:18px}.difficulty{text-align:center;color:var(--gold);margin:28px 0 10px;font-weight:700}
+.hintcard{min-height:190px;background:linear-gradient(145deg,#1b2b46,#101a2b);border:1px solid var(--gold);border-radius:20px;display:grid;place-items:center;padding:22px;position:relative;box-shadow:0 0 24px #e8b84f1a}
+.hintcard p{font-size:20px;line-height:1.9;text-align:center;margin:8px 0}.goldline{position:absolute;top:0;left:18%;right:18%;height:3px;background:var(--gold);border-radius:0 0 8px 8px}
+.dots{text-align:center;color:var(--gold);letter-spacing:8px;margin:17px}.center{text-align:center}.answer-players{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}
+.answer-players button{background:var(--blue);color:white;border:1px solid #5c8bd1;border-radius:13px;padding:13px 5px;font-weight:700}
+.trophy{text-align:center;font-size:56px;margin:18px}.answer{text-align:center;color:var(--gold);font-size:19px;font-weight:800}.textbtn{display:block;margin:12px auto;background:none;color:var(--muted);padding:10px}
+@media(min-height:780px){.hero{padding-top:55px}.hintcard{min-height:220px}}

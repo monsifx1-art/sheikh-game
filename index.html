@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <title>لعبة الشيخ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top"><span class="mark">✦</span><span>لعبة الشيخ</span><button id="homeBtn" class="iconbtn" aria-label="الرئيسية">⌂</button></header>
+
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="sheikh">♟</div>
+        <div class="eyebrow">تحدَّ معلوماتك واختبر ذكاءك</div>
+        <h1>لعبة الشيخ</h1>
+        <p>خمسة تلميحات... من الأصعب إلى الأسهل</p>
+      </div>
+      <button class="primary" data-go="players">ابدأ اللعب</button>
+      <button class="secondary" data-go="results">لوحة النتائج</button>
+      <p class="footnote">نسخة تجريبية قابلة للتثبيت على الهاتف</p>
+    </section>
+
+    <section id="players" class="screen">
+      <h2>اللاعبون</h2><p class="muted">أضف اللاعبين الذين سيتنافسون على الهاتف نفسه.</p>
+      <div id="playersList" class="player-list"></div>
+      <div class="addrow"><input id="playerName" placeholder="اسم لاعب جديد" maxlength="24"><button id="addPlayer">إضافة</button></div>
+      <button class="primary" data-go="setup">متابعة</button>
+    </section>
+
+    <section id="setup" class="screen">
+      <h2>إعداد الشخصية</h2>
+      <p class="muted">اكتب اسم الشخصية التي تريد من اللاعبين تخمينها.</p>
+      <input id="answerInput" class="fullinput" placeholder="مثال: ألبرت أينشتاين">
+      <div class="note">اكتب اسم أي شخصية تريدها. سيُنشئ الذكاء الاصطناعي خمسة تلميحات عربية من الأصعب إلى الأسهل.</div>
+      <button id="generate" class="primary">✧ توليد التلميحات</button>
+      <p id="generateStatus" class="muted center" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="round" class="screen">
+      <div class="roundtop"><span id="hintCount">التلميح 1 من 5</span><strong id="points">★ 5 نقاط</strong></div>
+      <div class="difficulty">التلميح الحالي</div>
+      <article class="hintcard"><div class="goldline"></div><p id="hintText"></p></article>
+      <div id="dots" class="dots">● ○ ○ ○ ○</div>
+      <p class="muted center">من أجاب إجابة صحيحة؟ اضغط على اسمه</p>
+      <div id="answerPlayers" class="answer-players"></div>
+      <button id="nextHint" class="primary">التلميح التالي</button>
+      <button id="reveal" class="secondary">كشف الإجابة وإنهاء الجولة</button>
+    </section>
+
+    <section id="results" class="screen">
+      <div class="trophy">🏆</div><h2 id="resultTitle">نتائج الجولة</h2>
+      <p id="correctAnswer" class="answer"></p>
+      <h3>الترتيب الحالي</h3><div id="leaderboard" class="leaderboard"></div>
+      <button class="primary" data-go="setup">جولة جديدة</button>
+      <button class="secondary" data-go="players">إدارة اللاعبين</button>
+      <button class="textbtn" data-go="home">الرئيسية</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  </script>
+</body>
+</html>
