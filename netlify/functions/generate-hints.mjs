@@ -51,6 +51,11 @@ const prompt = `أنت كاتب ألغاز لمسابقة اسمها لعبة ا
   });
   const payload = await upstream.json().catch(() => ({}));
   if (!upstream.ok) {
+  const details = payload?.error?.message || "لا توجد تفاصيل";
+  return json({
+    error: `Gemini HTTP ${upstream.status}: ${details}`
+  }, 502);
+  }
   if (upstream.status === 429) return json({ error: "وصلت إلى حد الطلبات المتاح حالياً في Gemini. انتظر قليلاً ثم حاول مجدداً." }, 429);
   if (upstream.status === 400 || upstream.status === 403) return json({ error: "رفض Gemini الطلب أو المفتاح. تحقق من صلاحية مفتاح API وإعداداته." }, 502);
   return json({ error: "تعذر الاتصال بخدمة Gemini حالياً. حاول مرة أخرى لاحقاً." }, 502);
